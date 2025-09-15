@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+
+{% extends "base.html" %}
+{% block content %}
+<div class="calories-container fade-in">
+    <h2>🔥 Calorie Tracker</h2>
+
+    <p><strong>Total Burned:</strong> {{ total_burned }} kcal</p>
+    <p><strong>Goal:</strong> {{ calorie_goal if calorie_goal else "Not set yet" }}</p>
+
+    <form method="POST" class="form-box">
+        <input type="number" name="calorie_goal" placeholder="Set calorie goal (kcal)" required>
+        <button type="submit">Set Goal</button>
+    </form>
+
+    <form method="POST" class="form-box">
+        <input type="number" name="burned" placeholder="Add calories burned" required>
+        <button type="submit">Log Calories</button>
+    </form>
+
+    {% if suggestion %}
+    <div class="suggestion">
+        <h3>💡 Suggestion</h3>
+        <p>{{ suggestion }}</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% endblock %}

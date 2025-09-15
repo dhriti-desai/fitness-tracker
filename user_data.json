@@ -1,0 +1,246 @@
+{
+  "dhriti.d": {
+    "workouts": [],
+    "goals": [],
+    "meals": [],
+    "user_stats": {
+      "workout_streak": 0,
+      "meal_streak": 0,
+      "total_workouts": 0,
+      "total_calories_logged": 0,
+      "badges": []
+    },
+    "achievements": [
+      {
+        "name": "First Workout",
+        "description": "Complete your first workout",
+        "unlocked": false
+      },
+      {
+        "name": "Consistency King",
+        "description": "Log 5 workouts",
+        "unlocked": false
+      },
+      {
+        "name": "Heavy Lifter",
+        "description": "Lift over 100 lbs in any exercise",
+        "unlocked": false
+      },
+      {
+        "name": "Rep Master",
+        "description": "Complete 50+ reps in a single exercise",
+        "unlocked": false
+      },
+      {
+        "name": "Calorie Counter",
+        "description": "Log 1000+ calories",
+        "unlocked": false
+      },
+      {
+        "name": "Week Warrior",
+        "description": "7-day workout streak",
+        "unlocked": false
+      }
+    ],
+    "weekly_challenges": [
+      {
+        "name": "Strength Week",
+        "description": "Complete 5 strength workouts",
+        "progress": 0,
+        "target": 5,
+        "reward": "Strength Badge"
+      },
+      {
+        "name": "Calorie Crusher",
+        "description": "Log 7000 calories this week",
+        "progress": 0,
+        "target": 7000,
+        "reward": "Nutrition Badge"
+      },
+      {
+        "name": "Consistency Champion",
+        "description": "Log activity 7 days in a row",
+        "progress": 0,
+        "target": 7,
+        "reward": "Streak Badge"
+      }
+    ]
+  },
+  "dhriti-d": {
+    "workouts": [],
+    "goals": [],
+    "meals": [],
+    "user_stats": {
+      "workout_streak": 0,
+      "meal_streak": 0,
+      "total_workouts": 0,
+      "total_calories_logged": 0,
+      "badges": []
+    },
+    "achievements": [
+      {
+        "name": "First Workout",
+        "description": "Complete your first workout",
+        "unlocked": false
+      },
+      {
+        "name": "Consistency King",
+        "description": "Log 5 workouts",
+        "unlocked": false
+      },
+      {
+        "name": "Heavy Lifter",
+        "description": "Lift over 100 lbs in any exercise",
+        "unlocked": false
+      },
+      {
+        "name": "Rep Master",
+        "description": "Complete 50+ reps in a single exercise",
+        "unlocked": false
+      },
+      {
+        "name": "Calorie Counter",
+        "description": "Log 1000+ calories",
+        "unlocked": false
+      },
+      {
+        "name": "Week Warrior",
+        "description": "7-day workout streak",
+        "unlocked": false
+      }
+    ],
+    "weekly_challenges": [
+      {
+        "name": "Strength Week",
+        "description": "Complete 5 strength workouts",
+        "progress": 0,
+        "target": 5,
+        "reward": "Strength Badge"
+      },
+      {
+        "name": "Calorie Crusher",
+        "description": "Log 7000 calories this week",
+        "progress": 0,
+        "target": 7000,
+        "reward": "Nutrition Badge"
+      },
+      {
+        "name": "Consistency Champion",
+        "description": "Log activity 7 days in a row",
+        "progress": 0,
+        "target": 7,
+        "reward": "Streak Badge"
+      }
+    ]
+  },
+  "dhriti_d": {
+    "workouts": [
+      {
+        "date": "2025-09-13 08:01",
+        "exercise": "cardio",
+        "reps": "4",
+        "weight": "20"
+      },
+      {
+        "date": "2025-09-14 20:16",
+        "exercise": "core strength",
+        "reps": "3",
+        "weight": "20"
+      },
+      {
+        "date": "2025-09-14 20:20",
+        "exercise": "cardio",
+        "reps": "20",
+        "weight": "40"
+      }
+    ],
+    "goals": [
+      {
+        "text": "20 push-ups",
+        "target_date": "2025-05-06",
+        "completed": true,
+        "created": "2025-09-14"
+      },
+      {
+        "text": "35 sit-ups",
+        "target_date": "2026-06-08",
+        "completed": false,
+        "created": "2025-09-14"
+      }
+    ],
+    "meals": [
+      {
+        "date": "2025-09-14 20:16",
+        "food": "pizza",
+        "calories": 120
+      },
+      {
+        "date": "2025-09-14 20:20",
+        "food": "salad",
+        "calories": 20
+      }
+    ],
+    "user_stats": {
+      "workout_streak": 0,
+      "meal_streak": 0,
+      "total_workouts": 3,
+      "total_calories_logged": 140,
+      "badges": []
+    },
+    "achievements": [
+      {
+        "name": "First Workout",
+        "description": "Complete your first workout",
+        "unlocked": true
+      },
+      {
+        "name": "Consistency King",
+        "description": "Log 5 workouts",
+        "unlocked": false
+      },
+      {
+        "name": "Heavy Lifter",
+        "description": "Lift over 100 lbs in any exercise",
+        "unlocked": false
+      },
+      {
+        "name": "Rep Master",
+        "description": "Complete 50+ reps in a single exercise",
+        "unlocked": false
+      },
+      {
+        "name": "Calorie Counter",
+        "description": "Log 1000+ calories",
+        "unlocked": false
+      },
+      {
+        "name": "Week Warrior",
+        "description": "7-day workout streak",
+        "unlocked": false
+      }
+    ],
+    "weekly_challenges": [
+      {
+        "name": "Strength Week",
+        "description": "Complete 5 strength workouts",
+        "progress": 1,
+        "target": 5,
+        "reward": "Strength Badge"
+      },
+      {
+        "name": "Calorie Crusher",
+        "description": "Log 7000 calories this week",
+        "progress": 140,
+        "target": 7000,
+        "reward": "Nutrition Badge"
+      },
+      {
+        "name": "Consistency Champion",
+        "description": "Log activity 7 days in a row",
+        "progress": 2,
+        "target": 7,
+        "reward": "Streak Badge"
+      }
+    ]
+  }
+}

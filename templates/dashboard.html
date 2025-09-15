@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Analytics Dashboard - Fitness Tracker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>Analytics Dashboard</h1>
+        
+        <!-- Navigation -->
+        <nav class="nav-bar">
+            <div>
+                <a href="/" class="nav-link">Overview</a>
+                <a href="/dashboard" class="nav-link active">Analytics</a>
+            </div>
+            <div class="user-info">
+                <span class="user-name">Welcome, {{ username }}</span>
+                <a href="{{ url_for('logout') }}" class="logout-btn">Logout</a>
+            </div>
+        </nav>
+        
+        <!-- Key Metrics -->
+        <div class="metrics-grid">
+            <div class="metric-card">
+                <h3>Current Streak</h3>
+                <div class="metric-value">{{ user_stats.workout_streak }}</div>
+                <p>workout days</p>
+            </div>
+            <div class="metric-card">
+                <h3>Total Workouts</h3>
+                <div class="metric-value">{{ user_stats.total_workouts }}</div>
+                <p>completed</p>
+            </div>
+            <div class="metric-card">
+                <h3>Calories Tracked</h3>
+                <div class="metric-value">{{ user_stats.total_calories_logged }}</div>
+                <p>total logged</p>
+            </div>
+            <div class="metric-card">
+                <h3>Achievements</h3>
+                <div class="metric-value">{{ user_stats.badges|length }}</div>
+                <p>earned</p>
+            </div>
+        </div>
+        
+        <!-- Charts Section -->
+        <div class="charts-container">
+            <div class="chart-card">
+                <h2>Workout Frequency</h2>
+                <canvas id="workoutChart" width="400" height="200"></canvas>
+            </div>
+            
+            <div class="chart-card">
+                <h2>Workout Types</h2>
+                <canvas id="workoutTypesChart" width="400" height="200"></canvas>
+            </div>
+            
+            <div class="chart-card">
+                <h2>Progress Overview</h2>
+                <canvas id="progressChart" width="400" height="200"></canvas>
+            </div>
+            
+            <div class="chart-card">
+                <h2>Monthly Progress</h2>
+                <canvas id="monthlyChart" width="400" height="200"></canvas>
+            </div>
+        </div>
+        
+        <!-- Progress Indicators -->
+        <div class="progress-section">
+            <h2>Goal Progress</h2>
+            <div class="progress-indicators">
+                <div class="progress-item">
+                    <h3>Weekly Workout Goal</h3>
+                    <div class="circular-progress">
+                        <div class="progress-circle" data-progress="75">
+                            <span>75%</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="progress-item">
+                    <h3>Calorie Target</h3>
+                    <div class="circular-progress">
+                        <div class="progress-circle" data-progress="60">
+                            <span>60%</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="progress-item">
+                    <h3>Consistency Score</h3>
+                    <div class="circular-progress">
+                        <div class="progress-circle" data-progress="85">
+                            <span>85%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Chart.js configurations with soft pastel theme colors
+        const chartOptions = {
+            responsive: true,
+            plugins: {
+                legend: {
+                    labels: {
+                        color: '#475569',
+                        font: {
+                            family: 'Roboto',
+                            weight: '600'
+                        }
+                    }
+                }
+            },
+            scales: {
+                y: {
+                    ticks: {
+                        color: '#64748b'
+                    },
+                    grid: {
+                        color: 'rgba(203, 213, 225, 0.3)'
+                    }
+                },
+                x: {
+                    ticks: {
+                        color: '#64748b'
+                    },
+                    grid: {
+                        color: 'rgba(203, 213, 225, 0.3)'
+                    }
+                }
+            }
+        };
+        
+        // Workout Chart
+        const workoutCtx = document.getElementById('workoutChart').getContext('2d');
+        const workoutData = {{ workout_data|safe }};
+        
+        new Chart(workoutCtx, {
+            type: 'line',
+            data: {
+                labels: Object.keys(workoutData),
+                datasets: [{
+                    label: 'Workouts',
+                    data: Object.values(workoutData),
+                    borderColor: '#6ee7b7',
+                    backgroundColor: 'rgba(167, 243, 208, 0.2),
+                    tension: 0.4,
+                    fill: true,
+                    borderWidth: 2
+                }]
+            },
+            options: chartOptions
+        });
+        
+        // Workout Types Chart
+        const workoutTypesCtx = document.getElementById('workoutTypesChart').getContext('2d');
+        const workoutTypesData = {{ workout_types|safe }};
+        
+        // If no data, show sample data
+        const workoutTypes = Object.keys(workoutTypesData).length > 0 ? workoutTypesData : {
+            'No Data': 1
+        };
+        
+        new Chart(workoutTypesCtx, {
+            type: 'bar',
+            data: {
+                labels: Object.keys(workoutTypes),
+                datasets: [{
+                    label: 'Workouts',
+                    data: Object.values(workoutTypes),
+                    backgroundColor: Object.keys(workoutTypes).length === 1 && Object.keys(workoutTypes)[0] === 'No Data' ? 
+                        ['rgba(203, 213, 225, 0.4)'] : ['#a7f3d0', '#6ee7b7', '#fbb6ce', '#fed7aa', '#fde68a'],
+                    borderColor: '#64748b',
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                ...chartOptions,
+                indexAxis: 'y', // Makes it horizontal
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                }
+            }
+        });
+        
+        // Progress Chart (Doughnut)
+        const progressCtx = document.getElementById('progressChart').getContext('2d');
+        new Chart(progressCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Completed', 'Remaining'],
+                datasets: [{
+                    data: [{{ user_stats.total_workouts }}, {{ 50 - user_stats.total_workouts }}],
+                    backgroundColor: ['#ffffff', 'rgba(167, 243, 208, 0.4)'],
+                    borderWidth: 3,
+                    borderColor: '#6ee7b7'
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        labels: {
+                            color: '#ffffff',
+                            font: {
+                                family: 'Roboto',
+                                size: 14
+                            },
+                            padding: 20
+                        }
+                    },
+                    tooltip: {
+                        titleColor: '#ffffff',
+                        bodyColor: '#ffffff',
+                        backgroundColor: 'rgba(73, 80, 87, 0.9)'
+                    }
+                }
+            }
+        });
+        
+        // Monthly Progress Chart
+        const monthlyCtx = document.getElementById('monthlyChart').getContext('2d');
+        
+        // Generate last 6 months data
+        const months = [];
+        const workoutCounts = [];
+        const currentDate = new Date();
+        
+        for (let i = 5; i >= 0; i--) {
+            const date = new Date(currentDate.getFullYear(), currentDate.getMonth() - i, 1);
+            const monthName = date.toLocaleDateString('en-US', { month: 'short' });
+            months.push(monthName);
+            
+            // Count workouts for this month (simplified - in real app would filter by actual dates)
+            const count = Math.max(0, {{ user_stats.total_workouts }} - (i * 3) + Math.floor(Math.random() * 5));
+            workoutCounts.push(count);
+        }
+        
+        new Chart(monthlyCtx, {
+            type: 'bar',
+            data: {
+                labels: months,
+                datasets: [{
+                    label: 'Workouts Completed',
+                    data: workoutCounts,
+                    backgroundColor: '#a7f3d0',
+                    borderColor: '#6ee7b7',
+                    borderWidth: 1,
+                    borderRadius: 4
+                }]
+            },
+            options: {
+                ...chartOptions,
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            color: '#6c757d',
+                            stepSize: 1
+                        },
+                        grid: {
+                            color: '#e9ecef'
+                        }
+                    },
+                    x: {
+                        ticks: {
+                            color: '#6c757d'
+                        },
+                        grid: {
+                            display: false
+                        }
+                    }
+                }
+            }
+        });
+        
+        // Animate circular progress with soft pastel colors
+        document.querySelectorAll('.progress-circle').forEach(circle => {
+            const progress = circle.getAttribute('data-progress');
+            circle.style.background = `conic-gradient(#6ee7b7 ${progress * 3.6}deg, rgba(203, 213, 225, 0.3) 0deg)`;
+        });
+    </script>
+</body>
+</html>

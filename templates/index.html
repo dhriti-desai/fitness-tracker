@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fitness Tracker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>Fitness Tracker</h1>
+        
+        <!-- Navigation -->
+        <nav class="nav-bar">
+            <div>
+                <a href="/" class="nav-link active">Overview</a>
+                <a href="/dashboard" class="nav-link">Analytics</a>
+            </div>
+            {% if username %}
+            <div class="user-info">
+                <span class="user-name">Welcome, {{ username }}</span>
+                <a href="{{ url_for('logout') }}" class="logout-btn">Logout</a>
+            </div>
+            {% endif %}
+        </nav>
+        
+        <!-- Stats Overview -->
+        <div class="stats-overview">
+            <div class="stat-card">
+                <h3>Workout Streak</h3>
+                <p class="stat-number">{{ user_stats.workout_streak if user_stats else 0 }}</p>
+                <span class="stat-label">consecutive days</span>
+            </div>
+            <div class="stat-card">
+                <h3>Meal Streak</h3>
+                <p class="stat-number">{{ user_stats.meal_streak if user_stats else 0 }}</p>
+                <span class="stat-label">consecutive days</span>
+            </div>
+            <div class="stat-card">
+                <h3>Total Workouts</h3>
+                <p class="stat-number">{{ user_stats.total_workouts if user_stats else 0 }}</p>
+                <span class="stat-label">completed</span>
+            </div>
+            <div class="stat-card">
+                <h3>Calories Logged</h3>
+                <p class="stat-number">{{ user_stats.total_calories_logged if user_stats else 0 }}</p>
+                <span class="stat-label">total</span>
+            </div>
+        </div>
+        
+        <!-- Badges -->
+        {% if user_stats.badges %}
+        <div class="badges-section">
+            <h2>Achievements</h2>
+            <div class="badges-container">
+                {% for badge in user_stats.badges %}
+                    <div class="badge">{{ badge }}</div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+        
+        <!-- Weekly Challenges -->
+        <h2>Weekly Challenges</h2>
+        <div class="challenges-container">
+            {% for challenge in weekly_challenges %}
+                <div class="challenge-card">
+                    <div class="challenge-header">
+                        <h3>{{ challenge.name }}</h3>
+                        <span class="challenge-reward">{{ challenge.reward }}</span>
+                    </div>
+                    <p>{{ challenge.description }}</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: {{ (challenge.progress / challenge.target * 100) }}%"></div>
+                    </div>
+                    <p class="progress-text">{{ challenge.progress }} / {{ challenge.target }}</p>
+                </div>
+            {% endfor %}
+        </div>
+        
+        <!-- Smart Recommendations -->
+        {% if recommendations %}
+        <h2>Recommendations</h2>
+        <div class="recommendations-container">
+            {% for rec in recommendations %}
+                <div class="recommendation-card {{ rec.type }}">
+                    <h3>{{ rec.title }}</h3>
+                    <p>{{ rec.description }}</p>
+                    <span class="rec-type">{{ rec.type.title() }}</span>
+                </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+        
+        <!-- Add Workout Form -->
+        <h2>Log Workout</h2>
+        <form action="/add" method="post">
+            <input type="text" name="exercise" placeholder="Exercise name" required>
+            <input type="number" name="reps" placeholder="Repetitions" required>
+            <input type="number" name="weight" placeholder="Weight (lbs)" required>
+            <button type="submit">Add Workout</button>
+        </form>
+        
+        <!-- Calories Section -->
+        <h2>Nutrition Tracking</h2>
+        <form action="/add_meal" method="post" class="meal-form">
+            <input type="text" name="food" placeholder="Food item" required>
+            <input type="number" name="calories" placeholder="Calories" required>
+            <button type="submit">Add Meal</button>
+        </form>
+        
+        <div class="calories-summary">
+            <div class="calorie-card">
+                <h3>Daily Total</h3>
+                <p class="calorie-count">{{ total_calories }}</p>
+            </div>
+        </div>
+        
+        <!-- Goals Section -->
+        <h2>Goals</h2>
+        <form action="/add_goal" method="post" class="goal-form">
+            <input type="text" name="goal" placeholder="Enter your fitness goal" required>
+            <input type="date" name="target_date" required>
+            <button type="submit">Add Goal</button>
+        </form>
+        
+        <div class="goals-container">
+            {% for goal in goals %}
+                <div class="goal-card {% if goal.completed %}completed{% endif %}">
+                    <div class="goal-content">
+                        <p><strong>{{ goal.text }}</strong></p>
+                        <p class="goal-date">Target: {{ goal.target_date }}</p>
+                    </div>
+                    {% if not goal.completed %}
+                        <a href="/complete_goal/{{ loop.index0 }}" class="complete-btn">Complete</a>
+                    {% else %}
+                        <span class="completed-badge">Completed</span>
+                    {% endif %}
+                </div>
+            {% endfor %}
+            
+            {% if not goals %}
+                <div class="goal-card">
+                    <p>No goals set yet. Add your first fitness goal above.</p>
+                </div>
+            {% endif %}
+        </div>
+        
+        <!-- Achievements Section -->
+        <h2>Milestones</h2>
+        <div class="achievements-container">
+            {% for achievement in achievements %}
+                <div class="achievement-card {% if achievement.unlocked %}unlocked{% endif %}">
+                    <div class="achievement-icon">
+                        {% if achievement.unlocked %}✓{% else %}○{% endif %}
+                    </div>
+                    <div class="achievement-content">
+                        <h3>{{ achievement.name }}</h3>
+                        <p>{{ achievement.description }}</p>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+        
+        <!-- Recent Activity -->
+        <h2>Recent Workouts</h2>
+        {% for workout in workouts[:5] %}
+            <div class="workout">
+                <p><strong>{{ workout.date }}</strong> - {{ workout.exercise }}: {{ workout.reps }} reps @ {{ workout.weight }}lbs</p>
+            </div>
+        {% endfor %}
+        
+        <h2>Recent Meals</h2>
+        {% for meal in meals[:5] %}
+            <div class="meal-card">
+                <div class="meal-content">
+                    <p><strong>{{ meal.food }}</strong></p>
+                    <p class="meal-date">{{ meal.date }}</p>
+                </div>
+                <div class="meal-calories">
+                    <span>{{ meal.calories }} cal</span>
+                </div>
+            </div>
+        {% endfor %}
+        
+        {% if not workouts and not meals %}
+            <div class="workout">
+                <p>No activity logged yet. Start by adding your first workout or meal above.</p>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
+
+

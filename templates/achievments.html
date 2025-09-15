@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Achievements</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header>
+    <h1>🏆 Achievements</h1>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/history">History</a>
+      <a href="/goals">Goals</a>
+    </nav>
+  </header>
+
+  <main class="card fade-in">
+    {% if achievements %}
+      <ul>
+        {% for a in achievements %}
+          <li>{{ a }}</li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p>No achievements yet. Keep pushing!</p>
+    {% endif %}
+  </main>
+</body>
+</html>
+
+{% endblock %}

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Fitness Tracker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <h1>Dashboard</h1>
+    <form action="{{ url_for('add_workout') }}" method="POST">
+        <input type="text" name="exercise" placeholder="Exercise" required>
+        <input type="text" name="duration" placeholder="Duration" required>
+        <button type="submit">Add Workout</button>
+    </form>
+
+    <h2>Workout History</h2>
+    <ul>
+        {% for workout in workouts %}
+            <li>{{ workout.exercise }} - {{ workout.duration }}</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
